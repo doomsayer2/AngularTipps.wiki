@@ -11,7 +11,7 @@ There are numerous other great websites and tutorials available that help you di
 
 Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 --- | --- | ---
-1: [Basic Boilerplate](#tipp-1-basic-boilerplate)  | 2:  | 3:
+1: [Basic Boilerplate](#tipp-1-basic-boilerplate)  | 2: [Components Structure](#tipp-2-components-structure) | 3:
 4:  | 5:  | 6:
 7:  | 8:  | 9:
 10:  | 11:  | 12:
