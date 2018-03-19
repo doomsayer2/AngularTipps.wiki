@@ -11,9 +11,9 @@ There are numerous other great websites and tutorials available that help you di
 
 Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 --- | --- | ---
-1: [Basic Boilerplate](#tipp-1-basic-boilerplate)  | 2: [Components Structure](#tipp-2-components-structure) | 3:
-4:  | 5:  | 6:
-7:  | 8:  | 9:
+1: [Basic Boilerplate](#tipp-1-basic-boilerplate)  | 2: [Components Structure](#tipp-2-components-structure) | 3: [Observables Desc.](#tipp-3-observables-desc)
+4: [Angular CLI Start](#tipp-4-angular-cli-start) | 5: [Angular CLI Creation](#tipp-5-angular-cli-creation)  | 6: [Binding](#tipp-6-binding)
+7: [Event Emitter](#tipp-7-event-emitter) | 8: [Two Way](#tipp-8-two-way)  | 9: [Dynamic Class](#tipp-9-dynamic-class)
 10:  | 11:  | 12:
 13:  | 14:  | 15:
 16:  | 17:  | 18:
@@ -82,3 +82,137 @@ export class AppComponent {
 ```diff 
 + IMPORTANT: The "this" refers to the component and is equally or nearly equal to the $scope of angular 1.
 ```
+
+## Tipp 3 Observables Desc
+Observables are powerful and helpful in Angular. Here is a quote that describes them acutally really well:
+> You can think of an observable as an array whose items arrive asynchronously over time. Observables help you manage asynchronous data, such as data coming from a backend service. Observables are used within Angular itself, including Angular’s event system and its http client service. To use observables, Angular uses a third-party library called Reactive Extensions (RxJS). Observables are a proposed feature for ES 2016, the next version of JavaScript.
+
+The main purpose of using Observables is to observe the behaviour of a variable. In an imperative way, a variable is only changed when its state is mutated by assigning a new or updated value. The reactive approach allows variables to develop a history of evolving change, asynchronously being updated to the values of other points of data. Observables follow the Observer pattern, where a single piece of state (the Observable) is watched by one or more Observers which can react as it changes over time.
+At a low level, the Observable acts as an event emitter, sending a stream of events to any subjects that have subscribed to it. The Observable object doesn't contain any references to the subject classes itself: instead, an event bus is used to decouple publishing and subscribing concerns. What we get is an asynchronous stream of values that can be operated on using common iteration patterns.
+
+## Tipp 4 Angular Cli Start
+The Angular CLI makes it easy to create angular applications with a default set of already built in functionality and a professional project setup. It has an build system included already, which is webpack, infrastructure for unit tests and much more.
+To install it gloabally and make it avaiable on the whole system use the following command:
+```
+npm install -g @angular/cli
+```
+In order to create a new angular app, just type the following command:
+```
+ng new <nameOfApp>
+```
+After the files are created, a default setup is made, which has various files and already karma and jasmin tests included. In order to start the application or the example just type: `ng serve
+A brief introduction to the folder structure is given in the following, while a more precise look needs research. The structure consists of the following main parts:
+
+* e2e - Folder
+  * Contains configuration for end to end testing
+* node_modules - Folder
+  * Contains necessary libraries and project dependencies
+* src - Folder
+  * Contains all of the angular code
+* Several configuration files
+  * package.json: As usual includes all dependencies and various script commands
+  * Readme.md: Important information and further links for details
+
+To finally build the application, the following command can be used: `ng build`
+
+## Tipp 5 Angular Cli Creation
+The Angular CLI can also be used to create classes or components. For example in order to create a new class along all necessary files, type the following command:
+```
+ng generate class <ClassName>
+```
+Same goes for any service that should be used in the application. Type the following command to create a service:
+```
+ng g service <ServcieName>
+```
+## Tipp 6 Binding
+In Angular there is a difference at variable binding, especially by using the {{ }} notation for binding. The {{ }} converts the javascript statement inside to a string (interpolation). In order to pass a javascript object the property needs to be wrapped inside of [ ] and the interpolation with double curly braces can be omitted. The following examples show it.
+
+First of all normal **INTERPOLATION**:
+```html
+<my-card title='{{ card.title }}'></my-card>  <!--This will pass the title property as string to the custom component.-->
+```
+In Contrast, **PROPERTY BINDING**:
+```html
+<my-card [title]='card.title'></my-card>   <!--This will pass the title property as javascript object to the custom component.-->
+```
+Furthermore it's possible to give a component a event or handle events with components by using the ( ) notation, **EVENT BINDING**, for the attribute or event. For example:
+```html
+<my-card (finishCardLoad)='onFinishCardLoad()'></my-card> <!--This would pass the event finishCardLoad to the custom component.-->
+```
+This will subscribe to the event "finishCardLoad", which has to be implemented inside the component or emitted. This is a custom event. Of course we could bind to already implemented events, like (click) or (drag).
+
+A specific edge case it the two way data binding, which is called "Banana in a box" and can be done, by using the following directive, ngModel. 
+Example **TWO WAY BINDING**:
+```html
+<input [(ngModel)]='username'>        <!--Here we bind to the property username of the respective component-->
+
+<p>Hello {{username}}</p>
+```
+
+## Tipp 7 Event Emitter
+With the event emitters it's possible to subscribe to event emitters them self or specific events as they are working as Observables. So for example if an event emitter is created, more subscribers can take part in the event emitter:
+
+```javascript
+let e = new EventEmitter();
+e.subscribe(function() {
+     console.log('First subscriber.');
+});
+e.subscribe(function() {
+     console.log('Second subscriber.');
+});
+
+e.emit() --> This tirggers an event and all subscribers that listen.
+```
+Over the emit function it's also possible to push or send parameters, that can be catched iniside the subscribers.
+
+## Tipp 8 Two Way
+In order to make a double bound variable and save a lot of code angular provides a module "FormsModule" which offers the functionality of `[(ngModel)]` that helps us create a fast two way data binding. So if the variable is changing in the view also the variable in the model is changed. This is an awesome feature of Angular which removes unnecessary code and greatly enhances the application.
+Of course we are not restricted to only use the ngModel, we can also create our own two way data binding properties, by following the following requirements:
+* Introduce a property binding (e.g. [foo])
+* Introduce a event binding with the same name, plus a Change suffix (e.g. (fooChange))
+* Make sure the event binding takes care of property extraction (if needed)
+
+For example a custom counting component:
+```javascript
+@Component()
+export class CustomCounterComponent {
+  ...
+  counterValue = 0;
+  @Output() counterChange = new EventEmitter();
+
+  @Input()
+  get counter() {
+    return this.counterValue;
+  }
+
+  set counter(val) {
+    this.counterValue = val;
+    this.counterChange.emit(this.counterValue)
+  }
+  ...
+}
+```
+Now we can use it like this:
+```html
+<custom-counter [(counter)]="someValue"></custom-counter>
+
+<p>counterValue = {{someValue}}</p>
+```
+
+## Tipp 9 Dynamic Class
+In order to dynamically render a class for an angular component or assign a class based on a condition it's possible to use the bracket notation []. The following example shows the assignment of a bootstrap class based on a condition.
+```html
+<li class='list-group-item'
+     [class.list-group-item-success]='listItem.myNumber >= 5'>       <!--This will make any listitem green which meets the condition.-->
+</li>
+```
+Another but more elegant way is to use the directive "ngClass" which either accepts an array of classes, that are assigned to the list element or any element or an object which allows the definition of property and values with conditions. The following example shows it:
+```html
+<li *ngFor='let todo of todos' class='list-group-item'
+     [ngClass]='{"list-group-item": true,               <!--Default this class.-->
+     "list-group-item-success": todo.urgency == "low",  <!--If condition is met assign this.-->
+     "list-group-item-danger": todo.urgency == "high"}' <!--If other condition is met assign this.-->
+>
+```
+It's even possible to outsource the object generation into a function which further enhances the readability.
+
