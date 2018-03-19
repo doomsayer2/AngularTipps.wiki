@@ -15,8 +15,8 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 4: [Angular CLI Start](#tipp-4-angular-cli-start) | 5: [Angular CLI Creation](#tipp-5-angular-cli-creation)  | 6: [Binding](#tipp-6-binding)
 7: [Event Emitter](#tipp-7-event-emitter) | 8: [Two Way](#tipp-8-two-way)  | 9: [Dynamic Class](#tipp-9-dynamic-class)
 10: [Dynamic Styles](#tipp-10-dynamic-styles)  | 11: [Project Content](#tipp-11-project-content)  | 12: [Style Rules](#tipp-12-style-rules)
-13: [Observable Again](#tipp-13-observable-again)  | 14: [Serving Idea](#tipp-14-serving-idea) | 15:
-16:  | 17:  | 18:
+13: [Observable Again](#tipp-13-observable-again)  | 14: [Serving Idea](#tipp-14-serving-idea) | 15: [Component Selectors](#tipp-15-component-selectors)
+16: [Load External](#tipp-16-load-external)  | 17: [Angular Augury](#tipp-17-angular-augury) | 18: [Encapsulation](#tipp-18-encapsulation)
 19:  | 20:  | 21:
 22:  | 23:  | 24:
 25:  | 26:  | 27:
@@ -231,3 +231,51 @@ The concept of Observables is powerful and now comes to the world of JavaScript.
 
 ## Tipp 14 Serving Idea
 A common way to serve Angular apps is by using an express server which communicates with a database and gets the data. The server also serves the angular application that is rendered on the client site.
+
+## Tipp 15 Component Selectors
+Component selectors can not only be elements, but also attributes or classes. Examples are shown below:
+```javascript
+@Component({
+ selector: 'my-component'          // element style
+ selector: '.my-component'         // class style
+ selector: '[my-component]         // attribute style
+})
+```
+
+## Tipp 16 Load External
+The `angular-cli.json` can be used in order to load further scripts or stylesheets that should be available global in the application. To do this, we need to include the paths to the respective files, in the `angulari-cli.json`. For scripts we use the `scripts[]` array and for styles we use the `styles[]` array.
+```json
+"styles": [
+    "styles.css",
+    "../node_modules/bootstrap/dist/css/bootstrap.min.css"
+  ],
+  "scripts": [
+    "../node_modules/jquery/dist/jquery.min.js",
+    "../node_modules/bootstrap/dist/js/bootstrap.min.js"
+  ],
+```
+
+## Tipp 17 Angular Augury
+<img src="https://github.com/doomsayer2/hello-world/blob/master/AngularAugury.png" width="80">
+
+The browser extension for Chrome [Angular Augury](https://augury.angular.io/) is useful for debugging, as it enhances the developer console of the Chrome browser. We can view Components, Services and even Injection graphs in detail. Furthermore, we can debug the state of our application as well as the state of various properties. 
+
+## Tipp 18 Encapsulation
+Components can have another attribute, which is called encapsulation. View encapsulation defines whether the template and styles defined within the component can affect the whole application or vice versa. There are Three modes available for the encapsulation:
+ * **Emulated** --> Default mode, which basically encapsulates every component into it's own view
+ * **None** --> Which removes the encapsulation from the component (so all elements don't get the strange ng-... attributes added)
+ * **Native** --> Uses the shadow DOM technology, which is basically the same as emulated, but uses browser technology. That is not always supported especially in older browsers.
+```javascript
+@Component({
+    // ...
+encapsulation: ViewEncapsulation.None,
+styles: [
+    // ...
+]
+})
+export class HelloComponent {
+    // ...
+}
+```
+
+## Tipp 19 
