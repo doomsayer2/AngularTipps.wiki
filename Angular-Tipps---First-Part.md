@@ -236,9 +236,9 @@ A common way to serve Angular apps is by using an express server which communica
 Component selectors can not only be elements, but also attributes or classes. Examples are shown below:
 ```javascript
 @Component({
- selector: 'my-component'          // element style
- selector: '.my-component'         // class style
- selector: '[my-component]         // attribute style
+ selector: 'my-component'          // Element style
+ selector: '.my-component'         // Class style
+ selector: '[my-component]'        // Attribute style
 })
 ```
 
