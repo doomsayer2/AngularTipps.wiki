@@ -14,8 +14,8 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 1: [Basic Boilerplate](#tipp-1-basic-boilerplate)  | 2: [Components Structure](#tipp-2-components-structure) | 3: [Observables Desc.](#tipp-3-observables-desc)
 4: [Angular CLI Start](#tipp-4-angular-cli-start) | 5: [Angular CLI Creation](#tipp-5-angular-cli-creation)  | 6: [Binding](#tipp-6-binding)
 7: [Event Emitter](#tipp-7-event-emitter) | 8: [Two Way](#tipp-8-two-way)  | 9: [Dynamic Class](#tipp-9-dynamic-class)
-10:  | 11:  | 12:
-13:  | 14:  | 15:
+10: [Dynamic Styles](#tipp-10-dynamic-styles)  | 11: [Project Content](#tipp-11-project-content)  | 12: [Style Rules](#tipp-12-style-rules)
+13: [Observable Again](#tipp-13-observable-again)  | 14: [Serving Idea](#tipp-14-serving-idea) | 15:
 16:  | 17:  | 18:
 19:  | 20:  | 21:
 22:  | 23:  | 24:
@@ -216,3 +216,18 @@ Another but more elegant way is to use the directive "ngClass" which either acce
 ```
 It's even possible to outsource the object generation into a function which further enhances the readability.
 
+## Tipp 10 Dynamic Styles
+The same procedure for classes in angular is also possible for styles to apply them dynamically and with conditions. Either use bracket notation [] or also "ngStyle" which offers the same possiblities like ngClass.
+
+## Tipp 11 Project Content
+When using custom components it's often necessary to add also html inside of them. So for example the component `<my-card>` could include further html inside. In order to display this, the component needs to have inside it's definition the `<ng-content></ng-content>` tag. Wherever this tag is placed the content will be displayed that is passed to the component.
+If more content should be passed to the component it's possible to use the "select" attribute for the ng-content tag. It will serve as a catch-all and will receive all children that did not match any of the other ng-content elements. Then it's easy to differ where each content part should be displayed.
+
+## Tipp 12 Style Rules
+An important feature of angular is the use of the "styles" key in the component declaration (or "stylesUrl"). This allows the definition of a specific style for the current component. All style rules are only applied to html elements of the current component.
+
+## Tipp 13 Observable Again
+The concept of Observables is powerful and now comes to the world of JavaScript. With current ES6 the feature isn't implemented in Browsers yet, thats why it has to be added over third party libraries. Basically Javascript and Typescript are asynchronous programming languages. By using observables it's possible to get notified when new data is arriving. Observables are streams and have a workflow defined. For example the print of the data is a workflow and if the data Array changes, the print will happen again as it's watching for it.
+
+## Tipp 14 Serving Idea
+A common way to serve Angular apps is by using an express server which communicates with a database and gets the data. The server also serves the angular application that is rendered on the client site.
