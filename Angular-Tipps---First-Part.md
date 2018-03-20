@@ -17,7 +17,7 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 10: [Dynamic Styles](#tipp-10-dynamic-styles)  | 11: [Project Content](#tipp-11-project-content)  | 12: [Style Rules](#tipp-12-style-rules)
 13: [Observable Again](#tipp-13-observable-again)  | 14: [Serving Idea](#tipp-14-serving-idea) | 15: [Component Selectors](#tipp-15-component-selectors)
 16: [Load External](#tipp-16-load-external)  | 17: [Angular Augury](#tipp-17-angular-augury) | 18: [Encapsulation](#tipp-18-encapsulation)
-19:  | 20:  | 21:
+19: [Local Ref](#tipp-19-local-ref) | 20: [View Child](#tipp-20-view-child) | 21: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
 22:  | 23:  | 24:
 25:  | 26:  | 27:
 
@@ -278,4 +278,37 @@ export class HelloComponent {
 }
 ```
 
-## Tipp 19 
+## Tipp 19 Local Ref
+A local reference can be placed on any HTML element. To add a local reference on an element, we have to choose any name with a "#" as prefix. So for example:
+```html
+<div #specialDiv></div>
+```
+The reference will hold then a reference to the whole HTML element and all it's properties, which makes it passable to other functions or usable in other functions. To pass the reference to a function in the .html for example, we just have to use the name of the reference, without the "#".
+
+## Tipp 20 View Child
+As the local references of .html files are not available in .ts files, we have to pass them somehow to our .ts. However, there is a way to access a local reference of an component .html within the components .ts file by using a new Decorator, which is called `@ViewChild()`. This will return an `ElementRef` to the chosen element in the parenthesis of the `@ViewChild()`, where we can pass either a Component class, to select a component or a local reference as string of an .html page.
+```javascript
+@Component({
+  template: '<div #myProfile></div>'
+})
+
+export class MasterPage {
+  @ViewChild('myProfile') userProfile: ElementRef
+}
+```
+
+## Tipp 21 Lifecycle Hooks
+Each angular application or component has a Lifecycle and therefore some hooks and methods, where we can step into. The following methods and Lifecycle hooks are available for each component. However, they are triggered not always.
+
+LifeCycle Method | Occurence | Behavior
+--- | --- | ---
+ngOnChanges | Called after a bound input property changes. | Executed multiple times, whenever one of our bound input properties changes.
+ngOnInit | Called once the component is initialized. | Gets executed only once the component is initialized. It will run after the `constructor()` method.
+ngDoCheck | Called during every change detection run. | This method will run, whenever a change detection runs. We can use it to do something on every change detection cycle.
+ngAfterContentInit | Called after content (ng-content) has been projected into view. | Happens only if the content is rendered inside the ng-content directive.
+ngAfterContentChecked | Called every time the projected content has been checked. | This is called every time the change detection detects that the projected content in the ng-content has been changed.
+ngAfterViewInit | Called after the components view (and child views) has been initialized. | Is only called once our view is rendered.
+ngAfterViewChecked | Called every time the view (and child views) have been checked. | Called always when the change detection happens on our view.
+ngOnDestroy | Called once the component is about to be destroyed. | Happens only if the component is about to be getting destroyed.
+
+## Tipp 22 
