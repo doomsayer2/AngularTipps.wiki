@@ -19,7 +19,8 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 16: [Load External](#tipp-16-load-external)  | 17: [Angular Augury](#tipp-17-angular-augury) | 18: [Encapsulation](#tipp-18-encapsulation)
 19: [Local Ref](#tipp-19-local-ref) | 20: [View Child](#tipp-20-view-child) | 21: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
 22: [Content Child](#tipp-22-content-child)  | 23: [Custom Directive](#tipp-23-custom-directive) | 24:[Renderer Module](#tipp-24-renderer-module)
-25: [Host Binding](#tipp-25-host-binding)  | 26:  | 27:
+25: [Host Binding](#tipp-25-host-binding)  | 26: [Switch](#tipp-26-switch) | 27: [Di Levels](#tipp-27-di-levels)
+28: [Service Events](#tipp-28-service-events) | 29: [Router Link](#tipp-29-router-link) | 30: [Route Variables](#tipp-30-route-variables)
 
 ***
 
@@ -333,3 +334,103 @@ export class HighlightDirective {
 ## Tipp 24 Renderer Module
 It's much better to use the Renderer than the `ElementRef` as there will not always be a DOM rendered for our directive. There are special use cases of course for this kind of situation, however, it's good practice to use this method over the other. We have to import the Module `Renderer2` in order to make use of the advanced technology. This will allow us to use a couple of methods to manipulate the DOM.
 To react to events that happen on the element, the directive is sitting on, we need to implement another Decorator, which is called the `HostListener`. This allows us to listen to events that happen on the element where our directive lies on. When that event gets fired on the host element it calls the associated function.
+
+## Tipp 25 Host Binding
+Another easy way instead of using the `Renderer2`, is using the `HostBinding` decorator. We bind to a property of the hosting element. To bind to properties of a native element, we just have to place them on the same element as our custom created directive. It's even possible to assign an alias for one property and use the directive then as we would normally use a custom defined property. Using the `@HostBinding()` decorator a directive can link an internal property to an input property on the host element. So if the internal property changed the input property on the host element would also change.
+
+## Tipp 26 Switch
+The following structural directive, called ngSwitch, can be used to render elements conditionally like with an if statement. However, here more cases can be defined for the directive, like a usual switch case. An example can be seen below. The directive needs to be bind, via property binding to the variable of the switch statement.
+```javascript
+value = 10;         // Variable defined somewhere in .ts file
+```
+```html
+<div [ngSwitch]="value">
+    <p *ngSwitchCase="5">Value is 5</p>
+    <p *ngSwitchCase="10">Value is 10</p>
+    <p *ngSwitchDefault>Value is Default</p>
+</div>
+```
+
+## Tipp 27 Di Levels
+At the dependency injection (DI) of services, there are many ways on how to inject a service. However, the most important levels of detail are the following ones. Each injection of a service creates a Singleton (unique instance of that object) throughout the various levels of detail.
+Level of Detail | Behavior
+--- | ---
+AppModule | Same instance of the Service is available in the whole Application. Even in other services and components and all child components.
+AppComponent | The same instance of Service is available for all Components, but not for other Services. However, the child components have access too.
+Any other Component | Here the same instance of Service is available for the Component and all its child components.
+
+## Tipp 28 Service Events
+Services can greatly enhance the application process by using them for event changes and event emitting. For example we could create an event emitter in a service, that triggers whenever a new value gets added to an array thats stored in the service. In other components we can than subscribe to the event of the service and get therefore notified whenever a value change happens in the array. This is important as we normally return not the real reference of the array from the service, but only a copy, so it won't get accidentally changed. So for example, suppose we have a service, called **ShoppingListService** that looks roughly like this:
+```javascript
+export class ShoppingListService {
+
+    private shoppingList: String[] = [
+        new Item('Apple', 5),
+        new Item('Beef', 1)
+    ];
+
+    getList() {
+        return this.shoppingList.slice();        // Returns a copy of array
+    }
+
+    addItem(item: Item) {
+        this.shoppingList.push(item);
+    }
+}
+```
+So this basic service class could be enhanced further, by adding an **EventEmitter** in order to notify components, that get the shoppingList array about a change. Therefore, the following additions should be made to the service:
+```javascript
+import { EventEmitter } from '@angular/core'; 
+
+export class ShoppingListService {
+    shoppingListChanged = new EventEmitter<Item[]>();        // Event Emitter which emits Item arrays
+
+    private shoppingList: String[] = [
+        new Item('Apple', 5),
+        new Item('Beef', 1)
+    ];
+
+    getList() {
+        return this.shoppingList.slice();        // Returns a copy of array
+    }
+
+    addItem(item: Item) {
+        this.shoppingList.push(item);
+        this.shoppingListChanged.emit(this.shoppingList.slice());    // Emit a copy of the newest array
+    }
+}
+```
+With this addition, we can now subscribe to the same event in any component that injects the servcie, like this:
+```javascript
+...
+
+private list: Item[];
+
+this.slService.shoppingListChanged.subscribe(
+    (shoppingList: Item[]) => {
+        this.list = shoppingList;
+    }
+);
+
+...
+```
+
+## Tipp 29 Router Link
+For routing the `routerLink` directive is important, as it holds the path to the route we want to visit upon clicking a link for example. The directive awaits normally a sting as argument, but we can also pass an array of strings to it, which then allows us to configure the routes even further. Navigation can be done with:
+
+* absolute paths: '/servers'                 --> Appends it to the root path
+* relative paths: './servers' or 'servers'   --> Appends it to the currently loaded path
+
+To style the router links and paths, we have several directives. For example, the directive `routerLinkActive` adds a class or style to the element it sits on if the given route is active. Furthermore, it can be configured by using `routerLinkActiveOptions`.
+
+In order to change a route programatically, we have to inject the router service in our component. Then we can use methods like `.navigate()`, which expects an array of routes or configurations, to change routes within a function for example. The navigate method doesn't know on which route we are currently operating on. In order to tell the method on which route we are currently operating on, we have to pass a second argument, where we can configure the navigation action. For example, we can pass the path it should be relative to. We need for this the currently active route, which we can get by injecting the `ActivatedRoute` service into our component.
+
+Further Reading: [Angular Router](https://angular.io/guide/router)
+
+## Tipp 30 Route Variables
+To make routes dynamic or pass variables with them, we have to add the variables with a double colon infront of the variable name. Later in the component, that is attached to the route, we can get access to this variables. The parameters passed can be fetched in the component by using the ActivatedRoute service again. The service has a property called `snapshot`, where this property has another property called `params`, which holds all variables passed in our route. On the other hand the basic route service has also a property called `params`, which is an `Observable`. The last approach is the better one, as it informs us about changes.
+
+
+***
+
+# [Part 2 --> Click](#)
