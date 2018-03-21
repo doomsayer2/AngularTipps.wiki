@@ -29,4 +29,4 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
-# [Part 2 --> Click](#)
+# [Part 3 --> Click](#)
