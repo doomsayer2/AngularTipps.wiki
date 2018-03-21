@@ -18,8 +18,8 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 13: [Observable Again](#tipp-13-observable-again)  | 14: [Serving Idea](#tipp-14-serving-idea) | 15: [Component Selectors](#tipp-15-component-selectors)
 16: [Load External](#tipp-16-load-external)  | 17: [Angular Augury](#tipp-17-angular-augury) | 18: [Encapsulation](#tipp-18-encapsulation)
 19: [Local Ref](#tipp-19-local-ref) | 20: [View Child](#tipp-20-view-child) | 21: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
-22:  | 23:  | 24:
-25:  | 26:  | 27:
+22: [Content Child](#tipp-22-content-child)  | 23: [Custom Directive](#tipp-23-custom-directive) | 24:[Renderer Module](#tipp-24-renderer-module)
+25: [Host Binding](#tipp-25-host-binding)  | 26:  | 27:
 
 ***
 
@@ -311,4 +311,25 @@ ngAfterViewInit | Called after the components view (and child views) has been in
 ngAfterViewChecked | Called every time the view (and child views) have been checked. | Called always when the change detection happens on our view.
 ngOnDestroy | Called once the component is about to be destroyed. | Happens only if the component is about to be getting destroyed.
 
-## Tipp 22 
+## Tipp 22 Content Child
+Another possible decorator is the `@ContentChild()` decorator that can be used to access a local reference in a .html file, which refers to the ng-content tags. This allows us to access html elements that are passed to a component and placed inside the ng-content tags.
+
+## Tipp 23 Custom Directive
+When creating a custom Directive, we have to inject the element we are using the directive on. In the `constructor()` we have to pass a variable with the type of `ElementRef`. The instance can be used inside our directive class then. A directive has no template and hence only 2 lifecycle hooks. The **ngOnInit** and **ngOnDestroy**. By using the instance of our `ElementRef`, we are able to change the elements properties we are using our directive on. A simple example is this one, which is an attribute one:
+```javascript
+import { Directive, ElementRef } from '@angular/core'; 
+
+@Directive({ 
+    selector: '[appHighlight]' 
+}) 
+export class HighlightDirective { 
+    constructor(el: ElementRef) { 
+        el.nativeElement.style.backgroundColor = 'yellow'; 
+    }
+}
+<p appHighlight>Highlight me!</p>
+```
+
+## Tipp 24 Renderer Module
+It's much better to use the Renderer than the `ElementRef` as there will not always be a DOM rendered for our directive. There are special use cases of course for this kind of situation, however, it's good practice to use this method over the other. We have to import the Module `Renderer2` in order to make use of the advanced technology. This will allow us to use a couple of methods to manipulate the DOM.
+To react to events that happen on the element, the directive is sitting on, we need to implement another Decorator, which is called the `HostListener`. This allows us to listen to events that happen on the element where our directive lies on. When that event gets fired on the host element it calls the associated function.
