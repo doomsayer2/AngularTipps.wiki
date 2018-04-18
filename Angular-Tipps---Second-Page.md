@@ -11,8 +11,8 @@ This is the second part of the Angular Tipps series, I, doomsayer, created and c
 Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 --- | --- | ---
 31: [Route Params](#tipp-31-route-params)  | 32: [Nested Routes](#tipp-32-nested-routes) | 33: [Route Guards](#tipp-33-route-guards)
-34: [Route Guards Leaving](#tipp-34-route-guards-leaving) | 35: [Pass Data Direct](#tipp-35-pass-data-direct)  | 36: [Binding](#tipp-6-binding)
-37: [Event Emitter](#tipp-7-event-emitter) | 38: [Two Way](#tipp-8-two-way)  | 39: [Dynamic Class](#tipp-9-dynamic-class)
+34: [Route Guards Leaving](#tipp-34-route-guards-leaving) | 35: [Pass Data Direct](#tipp-35-pass-data-direct)  | 36: [Resolver](#tipp-36-resolver)
+37: [Enable Hash](#tipp-37-enable-hash) | 38: [Observable Detail](#tipp-38-observable-detail)  | 39: [Observable Creation](#tipp-39-observable-creation)
 40: [Dynamic Styles](#tipp-10-dynamic-styles)  | 41: [Project Content](#tipp-11-project-content)  | 42: [Style Rules](#tipp-12-style-rules)
 43: [Observable Again](#tipp-13-observable-again)  | 44: [Serving Idea](#tipp-14-serving-idea) | 45: [Component Selectors](#tipp-15-component-selectors)
 46: [Load External](#tipp-16-load-external)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
@@ -147,6 +147,65 @@ this.route.data.subscribe(
     }
 );
 ```
+
+## Tipp 36 Resolver
+In order to run some code before a route is rendered, we can use a special service, which is called the `Resolver`. The difference to "**canActivate**" is that the Resolver will always render the route, but performs some "_pre-loading_", what we can define, before he does that. In order to implement a Resolver, we have to create a service, that implements the interface `Resolve`, which is a generic type, that has to wrap an item or data field we will get there in the end.
+Of course we also need to implement the `resolve()` Method, which gets 2 arguments again. The function definition looks like this:
+```javascript
+resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<T> | Promise<T> | T {
+
+    ...
+}
+```
+In order to use a resolver service then, we have to add the property `resolve` to a route and as an argument pass an object which contains the Resolver service:
+```javascript
+{
+    path: ':id',
+    component: ServerComponent,
+    resolve: {server: ServerResolver}
+}
+```
+The return value of this Reslover, which is basically an Observable will also go into the data property of the route service. So we can subscribe to this property in order to get notified about changes.
+
+## Tipp 37 Enable Hash
+Routing with Hashes "**#**" is needed if the server can't handle the paths right. The "**#**" will tell the server to only handle all before it and the rest is handled by our application. To enable the hashes, we can add the following configuration at our routes:
+```javascript
+RouterModule.forRoot(appRoutes, {useHash: true})
+```
+
+## Tipp 38 Observable Detail
+An **Observable** can be thought of as data source. In most of the projects an Observable is just an object, that is imported from a third party package called '_RXJS_' to enhance the functionality of our projects. The basic pattern is that we have an `Observable` and an `Observer`. Between those two entities we have a stream or timeline, which the Observable uses to emit multiple events or data packages. For example, the Observable could emit data if we do it with a service or a button. So when the button is clicked the Observable emits data again. Furthermore, it can be connected to an HTTP request. Of course there are numerous other possibilities to trigger an Observable.
+On the others side of the Observable stream sits the Observer or multiple Observers. There are 3 ways of handling data packages:
+* Handle normal data
+* Handle the error
+* Handle the completion of the observable
+ 
+So we can write our code inside these 3 "hooks". For example, write code for when new data arrives or an error occurs or when the Observable is completed (some doesn't have to complete, e.g. a button Observable can be triggered several time).
+
+_**We are using Observables to handle asynchronus tasks (We don't know when they will happen or how long they need to complete).**_
+The major advantage of Observables are their operators. For example we can map the data or manipulate it easily with the '_RXJS_' extensions, that can be imported separately.
+
+## Tipp 39 Observable Creation
+In order to create an Observable we have to add the "**Reactive Extentsions - RXJS**" library, which is split into several sub modules in order to not load all functionality unnecessarily. So for example to create a simple Observable that emits data in a 1000ms time rate we use the following code:
+```javascript
+import { Observable } from 'rxsj/Observable'     --> The Observable class to use
+import 'rxjs/Rx';                                --> General library with all the functionality for the operators
+
+...
+
+const myNumbers = Observable.interval(1000);        --> Creates an Observable the emits every 1000ms
+```
+Later we can subscribe to the Observable we created. We do this by using the `.subscirbe()` method and the 3 ways of handling data packages:
+```javascript
+...
+
+myNumbers.subscribe(
+    (number: number) => {
+        console.log(number);
+    }
+);
+```
+
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
