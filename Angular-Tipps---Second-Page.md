@@ -193,7 +193,7 @@ import 'rxjs/Rx';                                --> General library with all th
 
 ...
 
-const myNumbers = Observable.interval(1000);        --> Creates an Observable the emits every 1000ms
+const myNumbers = Observable.interval(1000);        --> Creates an Observable the emits every 1s
 ```
 Later we can subscribe to the Observable we created. We do this by using the `.subscirbe()` method and the 3 ways of handling data packages:
 ```javascript
