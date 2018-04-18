@@ -15,7 +15,7 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 37: [Enable Hash](#tipp-37-enable-hash) | 38: [Observable Detail](#tipp-38-observable-detail)  | 39: [Observable Creation](#tipp-39-observable-creation)
 40: [Observable Enhanced](#tipp-40-observable-enhanced)  | 41: [Observable Unsubscribe](#tipp-41-observable-unsubscribe)  | 42: [Subject](#tipp-42-subject)
 43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Forms Template Driven](#tipp-45-forms-template-driven)
-46: [Viewchild](#tipp-46-viewchild)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
+46: [Viewchild](#tipp-46-view-child)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
 49: [Local Ref](#tipp-19-local-ref) | 50: [View Child](#tipp-20-view-child) | 51: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
 52: [Content Child](#tipp-22-content-child)  | 53: [Custom Directive](#tipp-23-custom-directive) | 54:[Renderer Module](#tipp-24-renderer-module)
 55: [Host Binding](#tipp-25-host-binding)  | 56: [Switch](#tipp-26-switch) | 57: [Di Levels](#tipp-27-di-levels)
@@ -276,7 +276,7 @@ onSubmit(form: NgForm) {
 ```
 The object contains a lot of useful properties that give us further information about the state of the form. All these properties are collected and updated by the angular system itself.
 
-## Tipp 46 - Viewchild
+## Tipp 46 View Child
 Another method to get the data of the form is, to use the `ViewChild`, which allows us to access a local element reference. The benefit here is that we can access the form even before it's used and have further controls over it. However, most of the time the previous approach is decent enough. 
 In order to access it via the `ViewChild`, we have to store the reference again in the html and than access it with the following decorator:
 ```javascript
