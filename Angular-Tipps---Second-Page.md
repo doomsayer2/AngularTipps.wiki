@@ -14,8 +14,8 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 34: [Route Guards Leaving](#tipp-34-route-guards-leaving) | 35: [Pass Data Direct](#tipp-35-pass-data-direct)  | 36: [Resolver](#tipp-36-resolver)
 37: [Enable Hash](#tipp-37-enable-hash) | 38: [Observable Detail](#tipp-38-observable-detail)  | 39: [Observable Creation](#tipp-39-observable-creation)
 40: [Observable Enhanced](#tipp-40-observable-enhanced)  | 41: [Observable Unsubscribe](#tipp-41-observable-unsubscribe)  | 42: [Subject](#tipp-42-subject)
-43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Component Selectors](#tipp-15-component-selectors)
-46: [Load External](#tipp-16-load-external)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
+43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Forms Template Driven](#tipp-45-forms-template-driven)
+46: [Viewchild](#tipp-46-viewchild)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
 49: [Local Ref](#tipp-19-local-ref) | 50: [View Child](#tipp-20-view-child) | 51: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
 52: [Content Child](#tipp-22-content-child)  | 53: [Custom Directive](#tipp-23-custom-directive) | 54:[Renderer Module](#tipp-24-renderer-module)
 55: [Host Binding](#tipp-25-host-binding)  | 56: [Switch](#tipp-26-switch) | 57: [Di Levels](#tipp-27-di-levels)
@@ -258,6 +258,32 @@ In Angular we have to handle the forms client side. If we want to pass data to a
 * **Reactive**: Here we define the structure in typescript code and also set up the html code and we manually connect both. The big benefit is the greater control we have over the form.
 
 In Angular the forms are missing the `action` and `method` attribute, as Angular is handling the form.
+
+## Tipp 45 Forms Template Driven
+Template Driven Forms are very handy and come shipped with the basic Angular core. The most important Module here is the `FormsModule`, which includes a whole bunch of functionality. By using the `<form></form>` element Angular automatically creates a JS representation of the form. In order to tell Angular what element is a "**control**" element, we have to add the directive `ngModel`. Furthermore, we need to add the `name` attribute in order to help Angular distinguish between the controls.
+
+Now if we want to submit the form, we could use the submit button of course, but Angular offers another directive or event, that behaves like a normal `(click)=""` event. It's called `(ngSubmit)=""` and can only be applied to forms. In order to get access to the JS object of the form we create in html, we have to add a local reference with "**#**" and set it equal to `ngForm`:
+```javascript
+<form (ngSubmit)="onSubmit(f)" #f="ngForm">
+...
+</form>
+```
+This will return the form object to our self defined method, where we can retrieve it. It's of type `NgForm`, which has to be imported first:
+```javascript
+onSubmit(form: NgForm) {
+    console.log(form);
+}
+```
+The object contains a lot of useful properties that give us further information about the state of the form. All these properties are collected and updated by the angular system itself.
+
+## Tipp 46 - Viewchild
+Another method to get the data of the form is, to use the `ViewChild`, which allows us to access a local element reference. The benefit here is that we can access the form even before it's used and have further controls over it. However, most of the time the previous approach is decent enough. 
+In order to access it via the `ViewChild`, we have to store the reference again in the html and than access it with the following decorator:
+```javascript
+@ViewChild('f') singupForm: NgForm;
+```
+
+
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
