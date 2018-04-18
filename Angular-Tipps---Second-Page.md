@@ -13,8 +13,8 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 31: [Route Params](#tipp-31-route-params)  | 32: [Nested Routes](#tipp-32-nested-routes) | 33: [Route Guards](#tipp-33-route-guards)
 34: [Route Guards Leaving](#tipp-34-route-guards-leaving) | 35: [Pass Data Direct](#tipp-35-pass-data-direct)  | 36: [Resolver](#tipp-36-resolver)
 37: [Enable Hash](#tipp-37-enable-hash) | 38: [Observable Detail](#tipp-38-observable-detail)  | 39: [Observable Creation](#tipp-39-observable-creation)
-40: [Dynamic Styles](#tipp-10-dynamic-styles)  | 41: [Project Content](#tipp-11-project-content)  | 42: [Style Rules](#tipp-12-style-rules)
-43: [Observable Again](#tipp-13-observable-again)  | 44: [Serving Idea](#tipp-14-serving-idea) | 45: [Component Selectors](#tipp-15-component-selectors)
+40: [Observable Enhanced](#tipp-40-observable-enhanced)  | 41: [Observable Unsubscribe](#tipp-41-observable-unsubscribe)  | 42: [Subject](#tipp-42-subject)
+43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basci](#tipp-44-forms-basic) | 45: [Component Selectors](#tipp-15-component-selectors)
 46: [Load External](#tipp-16-load-external)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
 49: [Local Ref](#tipp-19-local-ref) | 50: [View Child](#tipp-20-view-child) | 51: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
 52: [Content Child](#tipp-22-content-child)  | 53: [Custom Directive](#tipp-23-custom-directive) | 54:[Renderer Module](#tipp-24-renderer-module)
@@ -206,6 +206,58 @@ myNumbers.subscribe(
 );
 ```
 
+## Tipp 40 Observable Enhanced
+Now in order to create a more enhanced Observable and further customized one, we can use the `.create()` method of the Observable class. The function expects the asynchronus code as argument, our Observable should perform:
+```javascript
+const myObservable= Observable.create((observer: Observer<string>) => {
+    setTimeout(() => {
+        observer.next('first package');                // We send the first data, which is a string to our Observer after 2s
+    }, 2000);
+
+    setTimeout(() => {
+        observer.next('second package');               // We send the second data, which is also a string after 4s
+    }, 4000);
+
+    setTimeout(() => {
+        observer.error('this does not work');          // Now we send a fake fail message after 5s
+    }, 5000);
+});
+```
+We have to pass here the Observer in order to tell him when he receives which data. We basically need to build the "bridge" between the Observable and it's Observer/s. The example above sends data two times, where both of the two times the data is just a `string`. The third time it sends a fake error message in order to react to this too. We have to inform the Observer what data will be sent, and thats why we are adding the string type between the diamond operator.
+After creating the Observable and telling it's Observer/s what to expect, we can now subscribe to it:
+```javascript
+myObservable.subscribe(
+    (data: string) => { console.log(data); },
+    (error: string) => { console.log(error); },
+    () => { console.log('completed'); }
+);
+```
+In order to get in the "**completed**" state, the observable has to emit the message. This can be done by calling the `.complete()` method, like we did with the two others `.error()` and `.next()`; After the completed method is called all other streams are stopped as the Observable is finished.
+
+## Tipp 41 Observable Unsubscribe
+Observables that are not completed and still have a subscription need to be unsubscribed once we are finished with our tasks. If an Observable never completes we can easily create memory leaks. In order to avoid such memory leaks, we need to make sure to unsubscribe whenever we leave the area where we handle to Observable (e.g. leave the component). This unsubscribe is done most of the time in the `OnDestroy` lifecycle hook of the component that handles the subscription. In order to unsubscribe we first need to store the Observable in a `Subscription` property at our component class:
+```javascript
+customObsSubscription: Subscription            --> Add the import for the Class
+
+...
+
+ngOnDestroy() {
+    this.customObsSubscription.unsubscribe();    --> Cancel the Observable subscription and clean up
+}
+```
+
+## Tipp 42 Subject
+A `Subject` is basically like an Observable but with more flexibility if we want to push emit changes. In order to create a Subject, we first have to import it from the "_RXJS_" library. When we create the object we can use several convenient methods, like the `.next()` method, that is also available on Observables. The most important about a Subject is, that it's Observable and Observer at the same time. So we can use the Observer part by pushing a new value and the Observable part by subscribing to the same object. However, it's still important to unsubscribe if we leave the component in order to avoid memory leaks.
+
+## Tipp 43 Observable Operators
+Operators of Observables allow us to transform the data we receive, but still stay in the context of the Observable. The operators are mostly imported separately as there are numerous ones and not all are needed. The import of the "_RXJS_" stuff mostly happens in a seperate file, called `rxjs-operators.ts`, or anything like that. After the Operator finished it's work on the current data or Observable, it will return the new data and a new Observable of that data. That also means we are able to chain Operators together, as each one is returning an Observable again.
+
+## Tipp 44 Forms Basic
+In Angular we have to handle the forms client side. If we want to pass data to a server than, we have to use http services. However, forms are handled on the client, while we distinguish between 2 approaches at handling forms:
+* **Template-Drive**: We set our form up in the template of our component and angular will automatically infer the structure of our form from the DOM.
+* **Reactive**: Here we define the structure in typescript code and also set up the html code and we manually connect both. The big benefit is the greater control we have over the form.
+
+In Angular the forms are missing the `action` and `method` attribute, as Angular is handling the form.
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
