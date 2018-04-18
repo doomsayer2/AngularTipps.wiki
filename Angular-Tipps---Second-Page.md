@@ -15,7 +15,7 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 37: [Enable Hash](#tipp-37-enable-hash) | 38: [Observable Detail](#tipp-38-observable-detail)  | 39: [Observable Creation](#tipp-39-observable-creation)
 40: [Observable Enhanced](#tipp-40-observable-enhanced)  | 41: [Observable Unsubscribe](#tipp-41-observable-unsubscribe)  | 42: [Subject](#tipp-42-subject)
 43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Forms Template Driven](#tipp-45-forms-template-driven)
-46: [Viewchild](#tipp-46-view-child)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
+46: [ViewChild](#tipp-46-view-child)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
 49: [Local Ref](#tipp-19-local-ref) | 50: [View Child](#tipp-20-view-child) | 51: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
 52: [Content Child](#tipp-22-content-child)  | 53: [Custom Directive](#tipp-23-custom-directive) | 54:[Renderer Module](#tipp-24-renderer-module)
 55: [Host Binding](#tipp-25-host-binding)  | 56: [Switch](#tipp-26-switch) | 57: [Di Levels](#tipp-27-di-levels)
