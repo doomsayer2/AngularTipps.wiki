@@ -15,11 +15,11 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 37: [Enable Hash](#tipp-37-enable-hash) | 38: [Observable Detail](#tipp-38-observable-detail)  | 39: [Observable Creation](#tipp-39-observable-creation)
 40: [Observable Enhanced](#tipp-40-observable-enhanced)  | 41: [Observable Unsubscribe](#tipp-41-observable-unsubscribe)  | 42: [Subject](#tipp-42-subject)
 43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Forms Template Driven](#tipp-45-forms-template-driven)
-46: [ViewChild](#tipp-46-view-child)  | 47: [Angular Augury](#tipp-17-angular-augury) | 48: [Encapsulation](#tipp-18-encapsulation)
-49: [Local Ref](#tipp-19-local-ref) | 50: [View Child](#tipp-20-view-child) | 51: [Lifecycle Hooks](#tipp-21-lifecycle-hooks)
-52: [Content Child](#tipp-22-content-child)  | 53: [Custom Directive](#tipp-23-custom-directive) | 54:[Renderer Module](#tipp-24-renderer-module)
-55: [Host Binding](#tipp-25-host-binding)  | 56: [Switch](#tipp-26-switch) | 57: [Di Levels](#tipp-27-di-levels)
-58: [Service Events](#tipp-28-service-events) | 59: [Router Link](#tipp-29-router-link) | 60: [Route Variables](#tipp-30-route-variables)
+46: [ViewChild](#tipp-46-view-child)  | 47: [Form Validation](#tipp-47-form-validation) | 48: [Local Ref](#tipp-48-local-ref)
+49: [Local Ref](#tipp-19-local-ref) | 50: [Form Add Controls](#tipp-50-form-add-controls) | 51: [Change Forms](#tipp-51-change-forms)
+52: [X](#tipp-22-content-child)  | 53: [X](#tipp-23-custom-directive) | 54:[X](#tipp-24-renderer-module)
+55: [X](#tipp-25-host-binding)  | 56: [X](#tipp-26-switch) | 57: [X](#tipp-27-di-levels)
+58: [X](#tipp-28-service-events) | 59: [X](#tipp-29-router-link) | 60: [X](#tipp-30-route-variables)
 
 ***
 
@@ -283,7 +283,52 @@ In order to access it via the `ViewChild`, we have to store the reference again 
 @ViewChild('f') singupForm: NgForm;
 ```
 
+## Tipp 47 Form Validation
+Another important part of forms are the validations. We can validate of course on the server, however on the client is much faster and responsive to the user. For example we can use the keyword `required` which is shipped by default with html. However, angular will detect that attribute and automatically handle the validation with a built in directive. Another built in directive of angular is the `email` directive, which can be added to input fields of type email for example. Angular will dynamically control the state of such elements then. We can see this reflected in the JS object we can retrieve of the form and style the inputs for example.
 
+## Tipp 48 Local Ref
+A local reference on a html element with "**#element**" for example, lets us use all properties or even methods that come with the element and are added by angular, within the html file.
+Furthermore, we can also assign the `ngModel` to a local reference, which allows us then to access even further properties of the element. We can also set a default value, by using property binding on the ngModel we added to the element and a pre defined property in the components class which holds the default value. For example, the following element has all the mentioned features implemented:
+```hmtl
+<label for="email">Mail</label>
+<input
+    type="email"
+    id="email"
+    class="form-control"
+    [ngModel]="defaultMailAddress"     <!--Variable with the default mail address-->
+    name="email"
+    email
+    #email="ngModel">   <!--Local reference bound to model-->
+<span class="help-block" *ngIf="!email.valid && email.touched">Please enter a valid email!</span>  <!--Using the local reference properties-->
+```
+
+Of course we can also use two way data binding with the `ngModel`.
+
+## Tipp 49 Model Group
+We can group the data of multiple inputs in a form by wrapping all elements inside a div for example, that has the directive `ngModelGroup` on it, which needs to be set equal to a string, which is the keyname for this current group. In order to get access to the JS object of the current html element, we have to assign a local reference which also has to be set equal to a string. For example:
+```html
+<div id="user-data" ngModelGroup="userData" #userData="ngModelGroup">
+...
+</div>
+```
+
+## Tipp 50 Form Add Controls
+To make a radio button for example viewable in the JS object of the form, we have to add the ``ngModel`` directive again to the radio button. This will bring it's value into the values array of the JS object that angular creates for us out of the form.
+```html
+<div class="radio" *ngFor="let gender of genders">
+    <label>
+        <input
+            type="radio"
+            name="gender"
+            ngModel
+            [value]="gender">
+            {{ gender }}
+    </label>
+</div>
+```
+
+## Tipp 51 Change Forms
+If we have a reference or JS object of the whole form available in our `component.ts` file, we can update either the whole form by using the `setValue()` method or only parts of the form by using the `patchValue()` method, which is part of the form property. Furthermore, we can use the `reset()` method in order to reset the form to a blank state or even a populate it again with some values, by passing the exact same object as to the `setValue()` method.
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
