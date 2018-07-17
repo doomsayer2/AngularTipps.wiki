@@ -4,7 +4,7 @@
 Angular is a framework for building client applications in HTML and JavaScript, 
 or by using a language like TypeScript, which ultimately compiles to JavaScript.
 ```
-There are numerous other great websites and tutorials available that help you diving into Angular further more. Angular is a fantastic framework that lets us create powerful desktop or mobile applications. Even cross hybrid development is possible. This wiki won't give an introduction to Angular or Angular 5 or the features and enhancements. However, I will give some basic tipps, I collected over the past years and months. Most of them are applyable to Angular 5 and all other versions. If there is a specific version feature it will be marked.
+There are numerous other great websites and tutorials available that help you diving into Angular further more. Angular is a fantastic framework that lets us create powerful desktop or mobile applications. Even cross hybrid development is possible. This wiki won't give an introduction to Angular or Angular 6 or the features and enhancements. However, I will give some basic tipps, I collected over the past years and months. Most of them are applyable to Angular 6 and all other versions. If there is a specific version feature it will be marked.
 
 
 ### Navigation:
