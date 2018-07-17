@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/doomsayer2/hello-world/blob/master/angular-5-training-in-chennai.png" width="180"></p>
+<p align="center"><img src="https://github.com/doomsayer2/hello-world/blob/master/angular-card.png" width="180"></p>
 
 ```javascript
 Angular is a framework for building client applications in HTML and JavaScript, 
