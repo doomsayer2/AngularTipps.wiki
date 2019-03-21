@@ -17,7 +17,7 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Forms Template Driven](#tipp-45-forms-template-driven)
 46: [ViewChild](#tipp-46-view-child)  | 47: [Form Validation](#tipp-47-form-validation) | 48: [Local Ref](#tipp-48-local-ref)
 49: [Local Ref](#tipp-19-local-ref) | 50: [Form Add Controls](#tipp-50-form-add-controls) | 51: [Change Forms](#tipp-51-change-forms)
-52: [X](#tipp-22-content-child)  | 53: [X](#tipp-23-custom-directive) | 54:[X](#tipp-24-renderer-module)
+52: [Reactive Approach](#tipp-52-reactive-approach)  | 53: [X](#tipp-23-custom-directive) | 54:[X](#tipp-24-renderer-module)
 55: [X](#tipp-25-host-binding)  | 56: [X](#tipp-26-switch) | 57: [X](#tipp-27-di-levels)
 58: [X](#tipp-28-service-events) | 59: [X](#tipp-29-router-link) | 60: [X](#tipp-30-route-variables)
 
@@ -330,6 +330,55 @@ To make a radio button for example viewable in the JS object of the form, we hav
 ## Tipp 51 Change Forms
 If we have a reference or JS object of the whole form available in our `component.ts` file, we can update either the whole form by using the `setValue()` method or only parts of the form by using the `patchValue()` method, which is part of the form property. Furthermore, we can use the `reset()` method in order to reset the form to a blank state or even a populate it again with some values, by passing the exact same object as to the `setValue()` method.
 
+## Tipp 52 Reactive Approach
+In the reactive approach, the forms are created within the `.ts` code and programatically. We need the important Class `FormGroup` in order to get several methods, provided by angular that make the creation of the form much easier. Furthermore, in order to make the reactive forms work, we need to import the "ReactiveFormsModule" in our app.module.ts file. With this we are able to build our form in our .ts file and connect it back later to the actual .html code. In order to initialize the form programatically, we need to call the constructor of `FormGroup` and pass him a JSON Object, which configures the form. So for example in order to add controls to our form, we have to pass basically "key: value" pairs to the object. The controls also have their own Constructor, the `FormsControl` which excpects a number of input variables. A basic setup could look like this:
+```javascript
+...
+signupForm: FormGroup;
+
+ngOnInit() {
+  this.signupForm = new FormGroup({
+  'username': new FormControl(null),
+  'email': new FormControl(null),
+  'gender': new FormControl('male')
+});
+...
+```
+
+In our actual .html file we have the basic form setup and want to connect now our reactive form with the basic form. So we are adding the functionality and the dynamic change. Therefore we add to our `<form>` a new directive that comes with the "**ReactiveFormsModule**" and is called `formGroup`. With this directive can porperty bind our previous created form in our code. In order to tell angular which controls, we created, should be linked to the actual inputs of the form, we have another directive thats called `formControlName`. So an example could look like this (with reference to the example above):
+```html
+<form [formGroup]='signupForm'>
+  <div class="form-group">
+    <label for="username">Username</label>
+      <input
+         type="text"
+         id="username"
+         formControlName='username'
+         class="form-control">
+  </div>
+  <div class="form-group">
+    <label for="email">email</label>
+       <input
+           type="text"
+           id="email"
+           formControlName='email'
+           class="form-control">
+  </div>
+  <div class="radio" *ngFor="let gender of genders">
+    <label>
+       <input
+           type="radio"
+           formControlName='gender'
+           [value]="gender">{{ gender }}
+     </label>
+  </div>
+  <button class="btn btn-primary" type="submit">Submit</button>
+</form>
+```
+In order to submit the form now, we also use the `ngSubmit` directive on the form. The difference here to the template driven approach is that we don't need to get the form by using a local reference. So after we add the method for the `ngSubmit='onSubmit()'` in our .ts file, we are able to just get access to the form by using our previous created variable. This approach makes it much easier to match the form structure in our code to our actual model.
+
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
 # [Part 3 --> Click](#)
+
+
