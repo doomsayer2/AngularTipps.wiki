@@ -449,6 +449,6 @@ Here we are using one of the built in pipes that ship with angular. Some others 
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
-# [Part 3 --> Click](#)
+# [Part 3 --> Click](https://github.com/doomsayer2/AngularTipps/wiki/Angular-Tipps-Third-Part)
 
 
