@@ -17,9 +17,9 @@ Tipp Nr.: | Tipp Nr.: | Tipp Nr.:
 43: [Observable Operator](#tipp-43-observable-operator)  | 44: [Forms Basic](#tipp-44-forms-basic) | 45: [Forms Template Driven](#tipp-45-forms-template-driven)
 46: [ViewChild](#tipp-46-view-child)  | 47: [Form Validation](#tipp-47-form-validation) | 48: [Local Ref](#tipp-48-local-ref)
 49: [Local Ref](#tipp-19-local-ref) | 50: [Form Add Controls](#tipp-50-form-add-controls) | 51: [Change Forms](#tipp-51-change-forms)
-52: [Reactive Approach](#tipp-52-reactive-approach)  | 53: [X](#tipp-23-custom-directive) | 54:[X](#tipp-24-renderer-module)
-55: [X](#tipp-25-host-binding)  | 56: [X](#tipp-26-switch) | 57: [X](#tipp-27-di-levels)
-58: [X](#tipp-28-service-events) | 59: [X](#tipp-29-router-link) | 60: [X](#tipp-30-route-variables)
+52: [Reactive Approach](#tipp-52-reactive-approach)  | 53: [Quotes](#tipp-53-quotes) | 54:[Form Validation](#tipp-54-form-validation)
+55: [Form Array](#tipp-55-form-array)  | 56: [Custom Validators](#tipp-26-custom-validators) | 57: [Async Validators](#tipp-57-async-validators)
+58: [Form Methods](#tipp-58-form-methods) | 59: [Pattern Validator](#tipp-59-pattern-validator) | 60: [Pipes](#tipp-60-Pipes)
 
 ***
 
@@ -376,6 +376,76 @@ In our actual .html file we have the basic form setup and want to connect now ou
 </form>
 ```
 In order to submit the form now, we also use the `ngSubmit` directive on the form. The difference here to the template driven approach is that we don't need to get the form by using a local reference. So after we add the method for the `ngSubmit='onSubmit()'` in our .ts file, we are able to just get access to the form by using our previous created variable. This approach makes it much easier to match the form structure in our code to our actual model.
+
+## Tipp 53 Quotes
+In general a good tip and practice not only for angular, but if we want to make sure our keys in objects stay the same, if we reference them somewhere else for example in a .html file, we have to wrap them in single quotes or double quotes. This will perserve the name even during minficiation of the .js code.
+
+## Tipp 54 Form Validation
+Now in order to validate a form, we have to use the second parameter of the `FormControl` constructor, which expects a `Validator` object. This object has several implemented validators, like the "**required**" attribute for example:
+```javascript
+'username': new FormControl(null, Validators.required),
+```
+To pass more validators then one, we can use an array of validators as second argument. Furthermore, we can get access to the controls from the .html files viewpoint by just adding the name of our form and use the `.get()` method to gain the reference to the passed control. For example:
+```html
+<span
+*ngIf='signupForm.get("username").valid && signupForm.get("username").touched'
+class='help-block'>Please enter a valid username!</span>
+```
+However, we might have a nested form too and therefor need to pass a path to the `.get()` method in order to get child controls for example. In order to get new Groups we just have to wrap the controls we want to group in the `FormGroup` constructor. However, we have to change this also in the .html structure. We need to introduce the `formGroupDirective` and pass this the outer control name of the group. The path then to the child control elements is than seperated by dots.
+
+## Tipp 55 Form Array
+Another important class is the `FormArray`, which basically holds an array of controls. In order to initialize it we have to pass an array to the constructor (can be either with pre-defined controls or empty). This object or class can be used for example in order to let the user dynamically add properties to a list, like his "**hobbies**". To display this array than in the .html file, we have to use the `formArrayName` directive, which get's the typescript object assigned. This will allow us to access all elements in the array or typescript object of the form.
+
+## Tipp 56 Custom Validators
+When we use the reactive approach to create forms, we can build our own validators. So for example, we won't allow some specific usernames to be taken. A validator is nothing more than a function that get's automatically executed by angular, once it checks the validity of the form. So for our username blocking validator, we just add a function with the following look. The speciality here is that the function needs a control as argument and returns a key value pair. If the validation is successful we have to pass nothing or null that is important. This is how we tell angular that the form control is valid.
+```javascript
+forbiddenNames(control: FormControl): {[s: string]: boolean} {
+const forbiddenNames = ['Mark', 'Power'];
+
+if (forbiddenNames.indexOf(control.value) !== -1) {
+    return {'nameIsForbidden': true};
+}
+    return null;
+}
+```
+Angular adds the error codes to each individual control and one of it's properties, called "**errors**". This can be used for checking in the .html file for our self defined validator property. In our example case here it would be "**nameIsForbidden**".
+
+## Tipp 57 Async Validators
+We can also create asynchronus validators, which will be used once we have to check the input of the user in a database. These validators can be created basically the same way, but we will return a Promise or an Observable instead of the array of the previous example. If the validation fails we have to return a key value pair object with the information. Otherwise we have to return null or nothing again. The asynchronus validators are assigned inside the `FormControl` constructor as third argument.
+
+## Tipp 58 Form Methods
+Every form or control has 2 observables that track changes to it. Those two hooks are the `valueChanges` and `statusChanges` properties of the overall form or any form control. Of course like in the template driven approach, we can also update or patch some values by using the respective methods. Finally we can also reset the values of the form after submitting it for example by using the `.reset()` method.
+
+## Tipp 59 Pattern Validator
+The pattern validator, can be used in order to check the user input of a form against a regular expression. The validator can be added to an "<input>" element for example by using the property binding method of angular or the interpolation, as regular expressions are most likely a string. So one validator could be for example a validator on a input element that checks if the numbers are not negative:
+```html
+<input
+    type='number'
+    id='amount'
+    class='form-control'
+    name='amount'
+    ngModel
+    required
+    [pattern]='"^[1-9]+[0-9]*$"'>
+```
+
+## Tipp 60 Pipes
+Pipes are a feature built into angular, which allows us to transform output in our template. The main purpose of a pipe is to transform output. Consider the following example (a defined property of a username in our component):
+```javascript
+username = 'Max'
+```
+To output now this username in our template we can use the string interpolation:
+```html
+<p>{{ username }}</p>    // Output: Max
+```
+However, we would like to have the output only upper case when we output it and not in the component definition. That's the right moment where we use a **pipe**:
+```html
+<p>{{ username | uppercase }}</p>    // Output: MAX
+```
+Here we are using one of the built in pipes that ship with angular. Some others are for example:
+* uppercase (Transforms the output to upper case)
+* date (Transforms the output in a much nicer date format)
+
 
 ***
 [<img align="right" src="https://github.com/doomsayer2/hello-world/blob/master/back-to-top.png" width="50px">](#)
